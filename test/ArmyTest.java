@@ -39,6 +39,10 @@ public class ArmyTest {
         assert units.get(11).getUnitType().equals("B");
         assert units.size() == 43;
         assert generator.generate(List.of(), 50).getUnits().isEmpty();
+        var gameTypes = List.of(unit("Knight", 30, 5, 50, 0, 0), unit("Swordsman", 20, 4, 40, 0, 0),
+                unit("Pikeman", 15, 3, 30, 0, 0), unit("Archer", 10, 2, 20, 0, 0));
+        var preset = generator.generate(gameTypes, 1500);
+        assert preset.getPoints() == 1500 && preset.getUnits().size() == 42;
         var finder = new SuitableForAttackUnitsFinderImpl();
         var a = unit("A", 1, 1, 1, 0, 1);
         var b = unit("B", 1, 1, 1, 2, 1);
